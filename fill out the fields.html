@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Input Validation</title>
+</head>
+<body>
+
+    <h2>Login Form</h2>
+
+    <!-- Input fields -->
+    Name: <input type="text" id="name"><br><br>
+    Password: <input type="password" id="password"><br><br>
+
+    <!-- Button -->
+    <button onclick="validate()">Submit</button>
+
+    <!-- Message display -->
+    <p id="message"></p>
+
+    <script>
+        function validate() {
+            let name = document.getElementById("name").value;
+            let password = document.getElementById("password").value;
+            let msg = document.getElementById("message");
+
+            // Validation conditions
+            if (name === "" || password === "") {
+                msg.innerHTML = "⚠️ Please fill all fields!";
+                msg.style.color = "red";
+            }
+            else if (password.length < 6) {
+                msg.innerHTML = "⚠️ Password must be at least 6 characters!";
+                msg.style.color = "orange";
+            }
+            else {
+                msg.innerHTML = "✅ Login Successful!";
+                msg.style.color = "green";
+            }
+        }
+    </script>
+
+</body>
+</html>
